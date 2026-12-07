@@ -195,7 +195,7 @@ curl -s https://agent.agiq.top/ \
 
 Health: `curl -s https://agent.agiq.top/health` returns `status` and `rss_kb` (resident memory, kilobytes). The startup log prints the same number and nothing else.
 
-`robots.txt`, `llms.txt`, and `sitemap.xml` are on both https://agiq.top/ and https://agent.agiq.top/. Search and user-initiated agents are allowed. Training crawlers are disallowed. `/admin` is disallowed for everyone else. Privacy, terms, and support are English pages linked from the landing page, the agent card, and `llms.txt`. Contact is `mbueno74@hotmail.com`.
+`robots.txt`, `llms.txt`, and `sitemap.xml` are on both https://agiq.top/ and https://agent.agiq.top/. Search and user-initiated agents are allowed. Training crawlers are disallowed. `/admin` is disallowed for everyone else. Privacy, terms, and support are English pages linked from the landing page, the agent card, and `llms.txt`. The public contact is `PUBLIC_CONTACT_EMAIL`, default `info@bucarr.com`. That address is not `EMAIL_REPLY_TO` or `REPORT_EMAIL_TO`.
 
 ## Visits and the daily report
 
@@ -223,4 +223,4 @@ Add `?summarize=1` to attach a one-line goal, an intent category, and whether it
 
 ## Render
 
-`render.yaml` builds `agent/` and runs `uvicorn app:app --host 0.0.0.0 --port $PORT --workers 1`. `WEB_CONCURRENCY` is `1` so a free 512 MB instance does not start a second process. LangGraph is imported on the first natural-language turn, not at boot. The daily report aggregates in SQL. Set `OPENAI_API_KEY` for natural language. `RESEND_API_KEY`, `EMAIL_FROM`, the SMTP variables, `STRIPE_SECRET_KEY`, and `ADMIN_TOKEN` are `sync: false`. `EMAIL_REPLY_TO` and `REPORT_EMAIL_TO` are `mbueno74@hotmail.com`. Leave a secret as a hyphen when you are not using that provider. `MAX_DAILY_MESSAGES` is `30` and `MAX_DAILY_ACTIONS` is `1000`.
+`render.yaml` builds `agent/` and runs `uvicorn app:app --host 0.0.0.0 --port $PORT --workers 1`. `WEB_CONCURRENCY` is `1` so a free 512 MB instance does not start a second process. LangGraph is imported on the first natural-language turn, not at boot. The daily report aggregates in SQL. Set `OPENAI_API_KEY` for natural language. `RESEND_API_KEY`, `EMAIL_FROM`, the SMTP variables, `STRIPE_SECRET_KEY`, and `ADMIN_TOKEN` are `sync: false`. `EMAIL_REPLY_TO` and `REPORT_EMAIL_TO` are `mbueno74@hotmail.com`. `PUBLIC_CONTACT_EMAIL` is `info@bucarr.com` and is the address on the public pages only. Leave a secret as a hyphen when you are not using that provider. `MAX_DAILY_MESSAGES` is `30` and `MAX_DAILY_ACTIONS` is `1000`.

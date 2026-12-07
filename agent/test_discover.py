@@ -127,7 +127,35 @@ class DiscoveryFileTests(unittest.TestCase):
                 self.assertIn(book["list_price_usd"], page)
         self.assertIn("Not for sale", page)
         self.assertIn("https://agiq.top/privacy/", page)
-        self.assertIn("mbueno74@hotmail.com", (ROOT / "support" / "index.html").read_text())
+        facts = json.loads((ROOT / "agentfacts.json").read_text())
+        self.assertEqual(facts["contact_email"], "info@bucarr.com")
+        self.assertIn("info@bucarr.com", facts["description"])
+        self.assertNotIn("hotmail.com", facts["description"])
+        for path in (
+            ROOT / "support" / "index.html",
+            ROOT / "privacy" / "index.html",
+            ROOT / "terms" / "index.html",
+            ROOT / "index.html",
+            ROOT / "llms.txt",
+        ):
+            text = path.read_text()
+            self.assertIn("info@bucarr.com", text)
+            self.assertNotIn("mbueno74@hotmail.com", text)
+
+    def test_public_contact_ignores_the_reply_to_mailbox(self):
+        os.environ["EMAIL_REPLY_TO"] = "mbueno74@hotmail.com"
+        os.environ["REPORT_EMAIL_TO"] = "mbueno74@hotmail.com"
+        os.environ.pop("PUBLIC_CONTACT_EMAIL", None)
+        try:
+            self.assertIn("info@bucarr.com", support_html())
+            self.assertNotIn("hotmail.com", support_html())
+            os.environ["PUBLIC_CONTACT_EMAIL"] = "desk@example.com"
+            self.assertIn("desk@example.com", support_html())
+            self.assertNotIn("info@bucarr.com", support_html())
+        finally:
+            os.environ.pop("EMAIL_REPLY_TO", None)
+            os.environ.pop("REPORT_EMAIL_TO", None)
+            os.environ.pop("PUBLIC_CONTACT_EMAIL", None)
 
     def test_agent_routes_serve_the_same_words(self):
         import tempfile

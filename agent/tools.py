@@ -159,6 +159,7 @@ def build_mcp(functions) -> MCPServer:
     from mcp.types import ToolAnnotations
 
     from actions import ACTIONS
+    from discover import contact_email
 
     hints = {
         "list_books": (True, False, True, False),
@@ -193,7 +194,8 @@ def build_mcp(functions) -> MCPServer:
             "pay is a sandbox: 4242424242424242 succeeds and 4000000000000002 declines. "
             "Never repeat a full card number. Stripe test mode is used only when the operator set STRIPE_SECRET_KEY. "
             "There is no human checkout on https://agiq.top/. "
-            "Privacy: https://agiq.top/privacy/ Terms: https://agiq.top/terms/ Support: https://agiq.top/support/"
+            "Privacy: https://agiq.top/privacy/ Terms: https://agiq.top/terms/ Support: https://agiq.top/support/ "
+            f"Public contact: {contact_email()}."
         ),
     )
     specs = {spec["id"]: spec for spec in ACTIONS}

@@ -189,6 +189,8 @@ class ServerLimitTests(unittest.TestCase):
         ):
             self.assertIn(key, blueprint)
         self.assertIn("mbueno74@hotmail.com", blueprint)
+        self.assertIn("PUBLIC_CONTACT_EMAIL", blueprint)
+        self.assertIn("info@bucarr.com", blueprint)
 
 
 if __name__ == "__main__":

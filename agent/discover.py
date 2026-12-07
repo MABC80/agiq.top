@@ -10,7 +10,7 @@ from xml.sax.saxutils import escape
 
 from catalog import load_catalog
 
-CONTACT_EMAIL = "mbueno74@hotmail.com"
+DEFAULT_PUBLIC_CONTACT_EMAIL = "info@bucarr.com"
 APEX = "https://agiq.top"
 AGENT = "https://agent.agiq.top"
 LIST_URL = (
@@ -41,6 +41,13 @@ DISALLOW_TRAINING = (
     "Meta-ExternalAgent",
     "cohere-ai",
 )
+
+def contact_email() -> str:
+    """Address shown on public pages. Separate from order reply-to and the daily report."""
+    from db import env_text
+
+    return env_text("PUBLIC_CONTACT_EMAIL") or DEFAULT_PUBLIC_CONTACT_EMAIL
+
 
 POLICY_LINKS = (
     ("Privacy policy", f"{APEX}/privacy/"),
@@ -144,7 +151,7 @@ def llms_txt() -> str:
             "",
             f"- [Privacy policy]({APEX}/privacy/) and [the same page on the agent]({AGENT}/privacy).",
             f"- [Terms of service]({APEX}/terms/) and [the same page on the agent]({AGENT}/terms).",
-            f"- [Support]({APEX}/support/) and [the same page on the agent]({AGENT}/support). Contact {CONTACT_EMAIL}.",
+            f"- [Support]({APEX}/support/) and [the same page on the agent]({AGENT}/support). Contact {contact_email()}.",
             "",
         ]
     )
@@ -191,7 +198,7 @@ def privacy_html() -> str:
     <h2>Bookstore records</h2>
     <p>A registration stores the customer name, email, billing address, and optional tax id. Carts, orders, and invoices (UBL-style XML and a PDF) are stored. A payment row stores the provider, whether it was a sandbox charge, the status, the card brand, and the last four digits. The full card number is not a column. If email is configured, the notification status is stored. The database is SQLite on the instance unless DATABASE_URL points at Postgres. The Render free disk is ephemeral unless Postgres is set.</p>
     <h2>Contact</h2>
-    <p>Questions about this data: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. That address is the reply-to on order mail and the daily report recipient configured for this service.</p>
+    <p>Questions about this data: <a href="mailto:{contact_email()}">{contact_email()}</a>.</p>
     """
     return _page("Privacy policy", body)
 
@@ -208,7 +215,7 @@ def terms_html() -> str:
     <h2>Use</h2>
     <p>The service may rate-limit calls. Natural language uses a model only when a key is configured; structured actions do not. Nothing on this site promises that a title will ship, that a sandbox payment will be honored by a bank, or that the service will stay online. The Render free instance sleeps and has been restarted when it ran out of memory.</p>
     <h2>Contact</h2>
-    <p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>
+    <p><a href="mailto:{contact_email()}">{contact_email()}</a></p>
     """
     return _page("Terms of service", body)
 
@@ -224,7 +231,7 @@ def support_html() -> str:
       <li><a href="{APEX}/llms.txt">llms.txt</a></li>
     </ul>
     <h2>Contact</h2>
-    <p>Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. That is the reply-to address used for order mail. There is no separate support desk and no phone number.</p>
+    <p>Email <a href="mailto:{contact_email()}">{contact_email()}</a>. There is no phone number.</p>
     <h2>Policies</h2>
     <ul>
       <li><a href="{APEX}/privacy/">Privacy policy</a></li>
@@ -351,7 +358,7 @@ def landing_html() -> str:
     <ul>
       <li><a href="{APEX}/privacy/">Privacy policy</a></li>
       <li><a href="{APEX}/terms/">Terms of service</a></li>
-      <li><a href="{APEX}/support/">Support</a>. Contact {CONTACT_EMAIL}.</li>
+      <li><a href="{APEX}/support/">Support</a>. Contact {contact_email()}.</li>
     </ul>
   </main>
   <script>

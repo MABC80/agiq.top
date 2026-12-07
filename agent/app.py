@@ -38,7 +38,16 @@ from actions import ACTIONS, skill_description
 from analytics import PAGE_ORIGIN, Recorder, authorize, build_report, deliver_report, parse_day, public_stats
 from conversations import public_threads
 from bookstore import Bookstore
-from discover import APEX, llms_txt, privacy_html, robots_txt, sitemap_xml, support_html, terms_html
+from discover import (
+    APEX,
+    contact_email,
+    llms_txt,
+    privacy_html,
+    robots_txt,
+    sitemap_xml,
+    support_html,
+    terms_html,
+)
 from memory import rss_kb
 from quota import LIMITED_METHODS, ActionQuota, MessageQuota, message_for, rpc_error
 from tools import build_mcp, langchain_tools, make_functions
@@ -277,7 +286,8 @@ def build_agent_card() -> AgentCard:
             "4000000000000002 declines. The full card number is never stored. "
             "Set STRIPE_SECRET_KEY to use Stripe test mode instead. "
             f"The same tools are MCP streamable HTTP at {base}/mcp. "
-            f"Privacy: {APEX}/privacy/ Terms: {APEX}/terms/ Support: {APEX}/support/."
+            f"Privacy: {APEX}/privacy/ Terms: {APEX}/terms/ Support: {APEX}/support/. "
+            f"Public contact: {contact_email()}."
         ),
         url=base,
         version="0.2.0",
