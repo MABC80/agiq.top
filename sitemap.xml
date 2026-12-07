@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://agiq.top/</loc></url>
+  <url><loc>https://agiq.top/llms.txt</loc></url>
+  <url><loc>https://agiq.top/privacy/</loc></url>
+  <url><loc>https://agiq.top/terms/</loc></url>
+  <url><loc>https://agiq.top/support/</loc></url>
+  <url><loc>https://agiq.top/.well-known/agent-card.json</loc></url>
+  <url><loc>https://agiq.top/.well-known/agent.json</loc></url>
+  <url><loc>https://agiq.top/agentfacts.json</loc></url>
+</urlset>

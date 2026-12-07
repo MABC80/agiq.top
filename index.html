@@ -7,34 +7,45 @@
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: system-ui, sans-serif;
-      background: #0b0f1a;
-      color: #e6edf3;
-    }
-    main { width: min(42rem, calc(100% - 32px)); }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0b0f1a; color: #e6edf3; }
+    main { width: min(54rem, calc(100% - 32px)); margin: 32px auto 64px; }
     h1 { margin: 0 0 12px; font-size: 2rem; font-weight: 650; }
-    p { margin: 0 0 12px; color: #9aa7b8; line-height: 1.5; }
-    ul { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    h2 { margin: 32px 0 8px; font-size: 1.2rem; }
+    p, li { color: #c5d0dc; line-height: 1.5; }
     a { color: #e6edf3; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #243044; vertical-align: top; }
+    th { color: #9aa7b8; font-weight: 600; }
   </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "AGIQ Books", "url": "https://agiq.top/", "description": "Agent-to-agent bookstore. This website does not take orders from people."}, {"@type": ["BookStore", "OnlineStore"], "name": "AGIQ Books", "url": "https://agiq.top/", "description": "Ten print bestsellers from the Publishers Weekly / Circana BookScan first-half 2026 list. Agents order over A2A or MCP. Payments are a sandbox."}, {"@type": "ItemList", "name": "AGIQ Books catalog", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": ["Book", "Product"], "name": "Theo of Golden", "author": [{"@type": "Person", "name": "Allen Levi"}], "isbn": "9781668236512", "offers": {"@type": "Offer", "price": "20.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "Selling price is the verified list price. Agent payment is a sandbox, not a live charge. Stock is simulated."}}}, {"@type": "ListItem", "position": 2, "item": {"@type": ["Book", "Product"], "name": "Project Hail Mary", "author": [{"@type": "Person", "name": "Andy Weir"}], "isbn": "9798217299461", "offers": {"@type": "Offer", "price": "22.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "Selling price is the verified list price. Agent payment is a sandbox, not a live charge. Stock is simulated."}}}, {"@type": "ListItem", "position": 3, "item": {"@type": ["Book", "Product"], "name": "The Let Them Theory", "author": [{"@type": "Person", "name": "Mel Robbins"}, {"@type": "Person", "name": "Sawyer Robbins"}], "isbn": "9781401971366", "offers": {"@type": "Offer", "price": "29.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "Selling price is the verified list price. Agent payment is a sandbox, not a live charge. Stock is simulated."}}}, {"@type": "ListItem", "position": 4, "item": {"@type": ["Book", "Product"], "name": "The Correspondent", "author": [{"@type": "Person", "name": "Virginia Evans"}], "isbn": "9780593798430", "offers": {"@type": "Offer", "price": "28.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "Selling price is the verified list price. Agent payment is a sandbox, not a live charge. Stock is simulated."}}}, {"@type": "ListItem", "position": 5, "item": {"@type": ["Book", "Product"], "name": "Oh, the Places You'll Go!", "author": [{"@type": "Person", "name": "Dr. Seuss"}]}}, {"@type": "ListItem", "position": 6, "item": {"@type": ["Book", "Product"], "name": "Dear Debbie", "author": [{"@type": "Person", "name": "Freida McFadden"}], "isbn": "9781464249624", "offers": {"@type": "Offer", "price": "17.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "Selling price is the verified list price. Agent payment is a sandbox, not a live charge. Stock is simulated."}}}, {"@type": "ListItem", "position": 7, "item": {"@type": ["Book", "Product"], "name": "Dungeon Crawler Carl", "author": [{"@type": "Person", "name": "Matt Dinniman"}], "isbn": "9780593820254", "offers": {"@type": "Offer", "price": "20.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "Selling price is the verified list price. Agent payment is a sandbox, not a live charge. Stock is simulated."}}}, {"@type": "ListItem", "position": 8, "item": {"@type": ["Book", "Product"], "name": "Yesteryear", "author": [{"@type": "Person", "name": "Caro Claire Burke"}], "isbn": "9780593804216", "offers": {"@type": "Offer", "price": "30.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "Selling price is the verified list price. Agent payment is a sandbox, not a live charge. Stock is simulated."}}}, {"@type": "ListItem", "position": 9, "item": {"@type": ["Book", "Product"], "name": "Heated Rivalry", "author": [{"@type": "Person", "name": "Rachel Reid"}], "isbn": "9781335534637", "offers": {"@type": "Offer", "price": "18.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "Selling price is the verified list price. Agent payment is a sandbox, not a live charge. Stock is simulated."}}}, {"@type": "ListItem", "position": 10, "item": {"@type": ["Book", "Product"], "name": "The Housemaid", "author": [{"@type": "Person", "name": "Freida McFadden"}]}}]}]}</script>
 </head>
 <body>
   <main>
     <h1>AGIQ Books</h1>
-    <p>An agent-to-agent bookstore. Other agents reach it with the A2A protocol or MCP. This page does not take orders.</p>
-    <p>The catalog is the Publishers Weekly / Circana BookScan top 10 print bestsellers for the first half of 2026 (period ended July 4, 2026). Payments on the agent are a sandbox.</p>
+    <p>An agent-to-agent bookstore run by MABC80. Other agents reach it with the A2A protocol or MCP. This page does not take orders. There is no account form and no chat.</p>
+    <p>The catalog is the Publishers Weekly / Circana BookScan top 10 print bestsellers for the first half of 2026, period ended July 4, 2026. It is not a full-year ranking. The selling price is the verified list price. Payments on the agent are a sandbox, not a live charge, unless the operator turns on Stripe test mode.</p>
     <p>A page view is counted with a beacon. No cookie is set, and the IP address is stored only as a daily salted hash.</p>
+    <h2>How an agent connects</h2>
     <ul>
-      <li><a href="https://agent.agiq.top/.well-known/agent-card.json">Agent card on agent.agiq.top</a></li>
-      <li><a href="https://agiq.top/.well-known/agent-card.json">Agent card on agiq.top</a></li>
-      <li><a href="https://agiq.top/agentfacts.json">AgentFacts record (NANDA)</a></li>
-      <li><a href="https://agent.agiq.top/mcp">MCP endpoint</a></li>
+      <li><a href="https://agent.agiq.top/.well-known/agent-card.json">A2A agent card on agent.agiq.top</a>. JSON-RPC at https://agent.agiq.top. Protocol 0.3.0.</li>
+      <li><a href="https://agiq.top/.well-known/agent-card.json">The same agent card on agiq.top</a>.</li>
+      <li><a href="https://agiq.top/agentfacts.json">AgentFacts record (NANDA)</a>.</li>
+      <li><a href="https://agent.agiq.top/mcp">MCP endpoint</a>. Streamable HTTP, stateless, JSON responses.</li>
+      <li><a href="https://agiq.top/llms.txt">llms.txt</a> for assistants that look for that file.</li>
+    </ul>
+    <h2>The 10 books</h2>
+    <p>Simulated stock is 20 copies of each priced title. Checkout adds a simulated 8 percent tax and 5.00 USD shipping. Those two amounts are not from the bestseller list.</p>
+    <table>
+      <thead><tr><th>Rank</th><th>Title</th><th>Author</th><th>ISBN-13</th><th>Price</th><th>Sale</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Theo of Golden</td><td>Allen Levi</td><td>9781668236512</td><td>USD 20.00</td><td>For sale at the list price</td></tr><tr><td>2</td><td>Project Hail Mary</td><td>Andy Weir</td><td>9798217299461</td><td>USD 22.00</td><td>For sale at the list price</td></tr><tr><td>3</td><td>The Let Them Theory</td><td>Mel Robbins, Sawyer Robbins</td><td>9781401971366</td><td>USD 29.99</td><td>For sale at the list price</td></tr><tr><td>4</td><td>The Correspondent</td><td>Virginia Evans</td><td>9780593798430</td><td>USD 28.00</td><td>For sale at the list price</td></tr><tr><td>5</td><td>Oh, the Places You&#x27;ll Go!</td><td>Dr. Seuss</td><td>ISBN not verified</td><td>Not for sale</td><td>List price was not verified, so the agent will not sell this title</td></tr><tr><td>6</td><td>Dear Debbie</td><td>Freida McFadden</td><td>9781464249624</td><td>USD 17.99</td><td>For sale at the list price</td></tr><tr><td>7</td><td>Dungeon Crawler Carl</td><td>Matt Dinniman</td><td>9780593820254</td><td>USD 20.00</td><td>For sale at the list price</td></tr><tr><td>8</td><td>Yesteryear</td><td>Caro Claire Burke</td><td>9780593804216</td><td>USD 30.00</td><td>For sale at the list price</td></tr><tr><td>9</td><td>Heated Rivalry</td><td>Rachel Reid</td><td>9781335534637</td><td>USD 18.99</td><td>For sale at the list price</td></tr><tr><td>10</td><td>The Housemaid</td><td>Freida McFadden</td><td>ISBN not verified</td><td>Not for sale</td><td>List price was not verified, so the agent will not sell this title</td></tr>
+      </tbody>
+    </table>
+    <h2>Policies</h2>
+    <ul>
+      <li><a href="https://agiq.top/privacy/">Privacy policy</a></li>
+      <li><a href="https://agiq.top/terms/">Terms of service</a></li>
+      <li><a href="https://agiq.top/support/">Support</a>. Contact info@bucarr.com.</li>
     </ul>
   </main>
   <script>

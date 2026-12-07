@@ -156,13 +156,62 @@ def langchain_tools(functions):
 
 
 def build_mcp(functions) -> MCPServer:
+    from mcp.types import ToolAnnotations
+
+    from actions import ACTIONS
+    from discover import contact_email
+
+    hints = {
+        "list_books": (True, False, True, False),
+        "get_book": (True, False, True, False),
+        "search_books": (True, False, True, False),
+        "register_customer": (False, False, False, False),
+        "get_customer": (True, False, True, False),
+        "create_cart": (False, False, False, False),
+        "add_to_cart": (False, False, False, False),
+        "view_cart": (True, False, True, False),
+        "checkout": (False, False, False, False),
+        "pay": (False, False, False, True),
+        "generate_invoice": (False, False, True, False),
+        "get_order_status": (True, False, True, False),
+        "notify_order": (False, False, False, True),
+    }
     server = MCPServer(
         "AGIQ Books",
+        title="AGIQ Books",
+        description=(
+            "Agent-to-agent bookstore for 10 print bestsellers. "
+            "No human checkout. Sandbox payments unless Stripe test mode is configured."
+        ),
+        website_url="https://agiq.top",
         instructions=(
-            "Agent-to-agent bookstore. Payments are a sandbox unless Stripe is configured. "
-            "Do not invent catalog data. Never repeat a full card number."
+            "You are calling AGIQ Books, an agent-to-agent bookstore. "
+            "The catalog is the Publishers Weekly / Circana BookScan top 10 print bestsellers "
+            "of the first half of 2026 (period ended July 4, 2026), not a full-year list. "
+            "Do not invent titles, prices, or stock. Two titles have no verified list price and are not for sale. "
+            "Priced titles have simulated stock of 20. "
+            "Tax is a simulated 8 percent and shipping is a flat 5.00 USD; neither comes from the bestseller list. "
+            "pay is a sandbox: 4242424242424242 succeeds and 4000000000000002 declines. "
+            "Never repeat a full card number. Stripe test mode is used only when the operator set STRIPE_SECRET_KEY. "
+            "There is no human checkout on https://agiq.top/. "
+            "Privacy: https://agiq.top/privacy/ Terms: https://agiq.top/terms/ Support: https://agiq.top/support/ "
+            f"Public contact: {contact_email()}."
         ),
     )
+    specs = {spec["id"]: spec for spec in ACTIONS}
     for fn in functions:
-        server.tool()(fn)
+        read_only, destructive, idempotent, open_world = hints[fn.__name__]
+        spec = specs[fn.__name__]
+        server.tool(
+            name=fn.__name__,
+            title=spec["name"],
+            description=spec["summary"],
+            annotations=ToolAnnotations(
+                title=spec["name"],
+                read_only_hint=read_only,
+                destructive_hint=destructive,
+                idempotent_hint=idempotent,
+                open_world_hint=open_world,
+            ),
+        )(fn)
     return server
