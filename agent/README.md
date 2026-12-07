@@ -174,7 +174,7 @@ A2A_FAKE_LLM=1 uvicorn app:app --host 127.0.0.1 --port 8000
 Do not set `A2A_FAKE_LLM` on Render.
 
 ```bash
-A2A_FAKE_LLM=1 python -m unittest test_limits test_bookstore test_analytics test_conversations test_memory
+A2A_FAKE_LLM=1 python -m unittest test_limits test_bookstore test_analytics test_conversations test_memory test_discover
 ```
 
 ## curl
@@ -194,6 +194,8 @@ curl -s https://agent.agiq.top/ \
 ```
 
 Health: `curl -s https://agent.agiq.top/health` returns `status` and `rss_kb` (resident memory, kilobytes). The startup log prints the same number and nothing else.
+
+`robots.txt`, `llms.txt`, and `sitemap.xml` are on both https://agiq.top/ and https://agent.agiq.top/. Search and user-initiated agents are allowed. Training crawlers are disallowed. `/admin` is disallowed for everyone else. Privacy, terms, and support are English pages linked from the landing page, the agent card, and `llms.txt`. Contact is `mbueno74@hotmail.com`.
 
 ## Visits and the daily report
 

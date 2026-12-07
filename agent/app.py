@@ -38,6 +38,7 @@ from actions import ACTIONS, skill_description
 from analytics import PAGE_ORIGIN, Recorder, authorize, build_report, deliver_report, parse_day, public_stats
 from conversations import public_threads
 from bookstore import Bookstore
+from discover import APEX, llms_txt, privacy_html, robots_txt, sitemap_xml, support_html, terms_html
 from memory import rss_kb
 from quota import LIMITED_METHODS, ActionQuota, MessageQuota, message_for, rpc_error
 from tools import build_mcp, langchain_tools, make_functions
@@ -275,7 +276,8 @@ def build_agent_card() -> AgentCard:
             "Payments use a built-in sandbox: test card 4242424242424242 succeeds and "
             "4000000000000002 declines. The full card number is never stored. "
             "Set STRIPE_SECRET_KEY to use Stripe test mode instead. "
-            f"The same tools are MCP streamable HTTP at {base}/mcp."
+            f"The same tools are MCP streamable HTTP at {base}/mcp. "
+            f"Privacy: {APEX}/privacy/ Terms: {APEX}/terms/ Support: {APEX}/support/."
         ),
         url=base,
         version="0.2.0",
@@ -293,7 +295,17 @@ def build_agent_card() -> AgentCard:
                     description="Bookstore tools over MCP streamable HTTP. Same service and action rate limit as DataPart calls.",
                     params={"transport": "streamable-http"},
                     required=False,
-                )
+                ),
+                AgentExtension(
+                    uri=f"{APEX}/privacy/",
+                    description="Privacy policy, terms of service, and support.",
+                    params={
+                        "privacy": f"{APEX}/privacy/",
+                        "terms": f"{APEX}/terms/",
+                        "support": f"{APEX}/support/",
+                    },
+                    required=False,
+                ),
             ],
         ),
         default_input_modes=["application/json", "text/plain"],
@@ -305,6 +317,13 @@ def build_agent_card() -> AgentCard:
 def card_dict() -> dict:
     """Same object the JSON-RPC server returns for the agent card."""
     return build_agent_card().model_dump(exclude_none=True, by_alias=True)
+
+
+def _static(body: str, media_type: str):
+    async def send(_: Request) -> Response:
+        return Response(body, media_type=media_type)
+
+    return send
 
 
 def health(_: Request) -> JSONResponse:
@@ -566,6 +585,13 @@ def create_app(
     application.routes.append(Route("/admin/daily-report", _daily_report(bookstore), methods=["POST"]))
     application.routes.append(Route("/admin/stats", _stats(bookstore), methods=["GET"]))
     application.routes.append(Route("/admin/conversations", _conversations(bookstore), methods=["GET"]))
+    origin = public_url()
+    application.routes.append(Route("/robots.txt", _static(robots_txt(origin), "text/plain; charset=utf-8"), methods=["GET"]))
+    application.routes.append(Route("/llms.txt", _static(llms_txt(), "text/plain; charset=utf-8"), methods=["GET"]))
+    application.routes.append(Route("/sitemap.xml", _static(sitemap_xml(origin), "application/xml"), methods=["GET"]))
+    application.routes.append(Route("/privacy", _static(privacy_html(), "text/html; charset=utf-8"), methods=["GET"]))
+    application.routes.append(Route("/terms", _static(terms_html(), "text/html; charset=utf-8"), methods=["GET"]))
+    application.routes.append(Route("/support", _static(support_html(), "text/html; charset=utf-8"), methods=["GET"]))
     wrapped = QuotaMiddleware(
         application,
         quota or MessageQuota.from_env(),

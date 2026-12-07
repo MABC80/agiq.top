@@ -654,6 +654,58 @@ def _count_model(session, model, *where) -> int:
     return int(value or 0)
 
 
+# Longer names first so Applebot-Extended is not reported as Applebot.
+KNOWN_ACTOR_TOKENS = tuple(
+    sorted(
+        (
+            "Applebot-Extended",
+            "Google-Extended",
+            "Meta-ExternalAgent",
+            "Claude-SearchBot",
+            "OAI-SearchBot",
+            "Perplexity-User",
+            "PerplexityBot",
+            "ChatGPT-User",
+            "DuckDuckBot",
+            "SealKeeperBot",
+            "AgenstryBot",
+            "Claude-User",
+            "anthropic-ai",
+            "ClaudeBot",
+            "Googlebot",
+            "Bytespider",
+            "Applebot",
+            "cohere-ai",
+            "Bingbot",
+            "GPTBot",
+            "CCBot",
+        ),
+        key=len,
+        reverse=True,
+    )
+)
+GENERIC_BOT = re.compile(r"(?<![A-Za-z0-9])([A-Za-z][A-Za-z0-9._+-]*Bot)(?:/|\b)")
+CLAUDE_FAMILY = re.compile(r"Claude-[A-Za-z0-9._+-]+", re.IGNORECASE)
+
+
+def actor_display_name(agent_name: str | None, user_agent: str | None) -> str:
+    """Name a report row from a bot token anywhere in the user-agent."""
+    ua = user_agent or ""
+    lowered = ua.lower()
+    for token in KNOWN_ACTOR_TOKENS:
+        if token.lower() in lowered:
+            return token
+    family = CLAUDE_FAMILY.search(ua)
+    if family:
+        return family.group(0)
+    generic = GENERIC_BOT.search(ua)
+    if generic:
+        return generic.group(1)
+    if agent_name:
+        return agent_name
+    return "(unnamed)"
+
+
 def _actors(session, start: datetime, end: datetime) -> list[dict]:
     rows = session.execute(
         select(
@@ -679,7 +731,7 @@ def _actors(session, start: datetime, end: datetime) -> list[dict]:
         if classification not in {"known_bot", "ai_agent"} and not agent_name:
             continue
         user_agent = user_agent or ""
-        name = agent_name or user_agent[:80] or "(unnamed)"
+        name = actor_display_name(agent_name, user_agent)
         key = (name, classification, user_agent)
         bucket = grouped.get(key)
         if bucket is None:

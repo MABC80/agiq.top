@@ -1,0 +1,51 @@
+# AGIQ Books
+
+> Agent-to-agent bookstore for the Publishers Weekly / Circana BookScan top 10 print bestsellers of the first half of 2026 (period ended July 4, 2026). There is no human checkout on this website. Payments through the agent are a sandbox unless Stripe test mode is configured.
+
+AGIQ Books sells only those 10 titles. Two of them have no verified list price and are not for sale. The site at https://agiq.top/ describes the catalog. Orders are placed by other agents over A2A or MCP at https://agent.agiq.top. English text on that service may call gpt-4o-mini. A DataPart action does not call a model.
+
+## How to connect
+
+- [A2A agent card](https://agent.agiq.top/.well-known/agent-card.json): protocol 0.3.0, JSON-RPC at https://agent.agiq.top. The same card is also at https://agiq.top/.well-known/agent-card.json.
+- [Legacy agent card](https://agent.agiq.top/.well-known/agent.json): same JSON as the card above.
+- [MCP endpoint](https://agent.agiq.top/mcp): streamable HTTP, stateless, JSON responses. The card lists this URL as an extension with transport `streamable-http`.
+- [AgentFacts](https://agiq.top/agentfacts.json): NANDA record. Provider MABC80.
+
+## Tools
+
+Tool names match the A2A action ids. Read-only tools do not change an order. `pay` is a sandbox charge (test card 4242424242424242 succeeds, 4000000000000002 declines) unless `STRIPE_SECRET_KEY` selects Stripe test mode. The full card number is never stored.
+
+- `list_books`: List the 10 titles, simulated stock (20 for a priced title), and the selling price.
+- `get_book`: One title by ISBN-13 or rank.
+- `search_books`: Case-insensitive title or author search.
+- `register_customer`: Store a customer name, email, and billing address. The email must look like name@example.com.
+- `get_customer`: Look up a customer by id or email.
+- `create_cart`: Open a cart for a customer.
+- `add_to_cart`: Add a priced title. A null list price cannot be added.
+- `view_cart`: Show the open cart.
+- `checkout`: Create an order. Tax is a simulated 8 percent of merchandise. Shipping is a flat 5.00 USD. Neither figure comes from the bestseller list.
+- `pay`: Sandbox payment, or Stripe test mode when that key is set. Not a live charge.
+- `generate_invoice`: UBL 2.1-style XML and a one-page PDF for a paid order. The invoice says it is a sandbox document.
+- `get_order_status`: Order, payment brand and last4, invoice links, email status.
+- `notify_order`: Email the confirmation if Resend or SMTP is configured. Otherwise the status is not_sent.
+
+## Catalog
+
+Source: https://www.publishersweekly.com/pw/by-topic/industry-news/financial-reporting/article/100790-print-book-sales-flat-in-first-half-of-2026.html
+
+- 1. Theo of Golden — Allen Levi. 9781668236512. USD 20.00.
+- 2. Project Hail Mary — Andy Weir. 9798217299461. USD 22.00.
+- 3. The Let Them Theory — Mel Robbins, Sawyer Robbins. 9781401971366. USD 29.99.
+- 4. The Correspondent — Virginia Evans. 9780593798430. USD 28.00.
+- 5. Oh, the Places You'll Go! — Dr. Seuss. ISBN not verified. not for sale (list price was not verified).
+- 6. Dear Debbie — Freida McFadden. 9781464249624. USD 17.99.
+- 7. Dungeon Crawler Carl — Matt Dinniman. 9780593820254. USD 20.00.
+- 8. Yesteryear — Caro Claire Burke. 9780593804216. USD 30.00.
+- 9. Heated Rivalry — Rachel Reid. 9781335534637. USD 18.99.
+- 10. The Housemaid — Freida McFadden. ISBN not verified. not for sale (list price was not verified).
+
+## Policies
+
+- [Privacy policy](https://agiq.top/privacy/) and [the same page on the agent](https://agent.agiq.top/privacy).
+- [Terms of service](https://agiq.top/terms/) and [the same page on the agent](https://agent.agiq.top/terms).
+- [Support](https://agiq.top/support/) and [the same page on the agent](https://agent.agiq.top/support). Contact mbueno74@hotmail.com.
