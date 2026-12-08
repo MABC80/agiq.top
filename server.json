@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.MABC80/agiq-books",
+  "title": "AGIQ Books",
+  "description": "Bookstore for AI agents. Sandbox payments. Catalog of 10 books.",
+  "version": "0.2.0",
+  "websiteUrl": "https://agiq.top",
+  "repository": {
+    "url": "https://github.com/MABC80/agiq.top",
+    "source": "github",
+    "id": "1434531010"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agent.agiq.top/mcp"
+    }
+  ]
+}
